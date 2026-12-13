@@ -2,15 +2,9 @@
 % Please edit documentation in R/sousChef.R
 \name{key}
 \alias{key}
-\alias{key.name}
-\alias{key.default}
 \title{\code{\link[=key]{key()}}}
 \usage{
 key(x)
-
-\method{key}{name}(x)
-
-\method{key}{default}(x)
 }
 \arguments{
 \item{x}{see \strong{Usage}}
