@@ -35,12 +35,21 @@ setOldClass(Classes = c('cli_ansi_string', 'ansi_string', 'character'))
 #' @export
 .cli_run <- \(text, pkg = 'base', fun, ...) {
   
-  ns <- pkg |>
-    asNamespace()
-  
-  is_exported <- fun %in% getNamespaceExports(ns)
-  is_unexported <- !is_exported && exists(fun, where = ns, inherits = FALSE)
-  in_GlobalEnv <- !is_exported && !is_unexported && identical(environment(get(fun)), .GlobalEnv)
+  if (pkg == '.GlobalEnv') {
+    
+    is_exported <- is_unexported <- FALSE
+    in_GlobalEnv <- TRUE
+    
+  } else {
+    
+    ns <- pkg |>
+      asNamespace()
+    
+    is_exported <- fun %in% getNamespaceExports(ns)
+    is_unexported <- !is_exported && exists(fun, where = ns, inherits = FALSE)
+    in_GlobalEnv <- !is_exported && !is_unexported && identical(environment(get(fun)), .GlobalEnv)
+    
+  }
   
   if (in_GlobalEnv) {
     z <- sprintf(
