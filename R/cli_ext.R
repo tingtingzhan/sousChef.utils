@@ -38,7 +38,7 @@ setOldClass(Classes = c('cli_ansi_string', 'ansi_string', 'character'))
   if (pkg == '.GlobalEnv') {
     
     is_exported <- is_unexported <- FALSE
-    in_GlobalEnv <- TRUE
+    in_GlobalEnv <- identical(environment(get(fun)), .GlobalEnv)
     
   } else {
     
